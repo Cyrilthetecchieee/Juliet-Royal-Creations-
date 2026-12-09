@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Juliet Royal Collection — Complete Archive (₹1,500–₹3,000)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F8F7F2;
+      --linen: #F3EFE7;
+      --white: #FFFFFF;
+      --espresso: #1C1816;
+      --taupe: #6E635C;
+      --terracotta: #8C4A3B;
+      --hairline: #E6DFD5;
+      --watermark: #9E948B;
+      --shadow-card: 0 18px 40px rgba(28, 24, 22, 0.08);
+      --shadow-card-hover: 0 24px 52px rgba(28, 24, 22, 0.13);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--canvas);
+      color: var(--espresso);
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas);
+      color: var(--espresso);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 247, 242, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 16px 0;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        padding: 0 56px;
+      }
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand-logo .wordmark {
+      font-family: "Cinzel", serif;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: 0.1em;
+      color: var(--espresso);
+      transition: color 0.25s ease;
+    }
+
+    .brand-logo:hover .wordmark {
+      color: var(--terracotta);
+    }
+
+    .brand-logo .submark {
+      margin-top: 4px;
+      font-family: "Cinzel", serif;
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: 0.26em;
+      color: var(--taupe);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: rgba(28, 24, 22, 0.85);
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--terracotta);
+    }
+
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--white);
+      color: var(--espresso);
+      cursor: pointer;
+      transition: border-color 0.25s ease;
+    }
+
+    .bag-trigger:hover {
+      border-color: var(--terracotta);
+    }
+
+    .bag-trigger .bag-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .bag-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--linen);
+      color: var(--taupe);
+    }
+
+    .bag-badge.has-items {
+      background: var(--terracotta);
+      color: var(--canvas);
+    }
+
+    /* Editorial Header & Outlined Watermark */
+    .hero-header {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 24px 76px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: center;
+    }
+
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .watermark-text {
+      font-family: "Cinzel", serif;
+      font-size: clamp(5.5rem, 17vw, 15rem);
+      letter-spacing: 0.18em;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--watermark);
+      opacity: 0.38;
+      white-space: nowrap;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--terracotta);
+    }
+
+    .hero-title {
+      margin-top: 14px;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      line-height: 1.06;
+      color: var(--espresso);
+    }
+
+    .hero-desc {
+      margin: 16px auto 0;
+      max-width: 640px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--taupe);
+    }
+
+    /* Filter & Sort Bar */
+    .toolbar-wrap {
+      background: rgba(243, 239, 231, 0.78);
+      border-bottom: 1px solid var(--hairline);
+      padding: 20px 0;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-row + .toolbar-row {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(230, 223, 213, 0.85);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--white);
+      color: var(--taupe);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: rgba(140, 74, 59, 0.5);
+      color: var(--espresso);
+    }
+
+    .filter-pill.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--canvas);
+    }
+
+    .pill-count {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--linen);
+      color: var(--taupe);
+    }
+
+    .filter-pill.active .pill-count {
+      background: var(--terracotta);
+      color: var(--canvas);
+    }
+
+    .tier-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--taupe);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tier-pill.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--canvas);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--white);
+      color: var(--espresso);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .sort-select {
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--white);
+      color: var(--espresso);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--taupe);
+      font-weight: 500;
+    }
+
+    /* 4-Column Responsive Product Grid */
+    .grid-section {
+      padding: 48px 0 80px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(140, 74, 59, 0.38);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #E6DFD5;
+      cursor: pointer;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      transition: transform 0.65s ease;
+      display: block;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .media-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--taupe);
+      background: #E6DFD5;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(248, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--espresso);
+    }
+
+    .quickview-pill {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      color: var(--espresso);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+    }
+
+    .card:hover .quickview-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 6px 4px;
+    }
+
+    .micro-tag {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--taupe);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-title {
+      margin-top: 6px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--espresso);
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--terracotta);
+    }
+
+    .card-note {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--taupe);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(230, 223, 213, 0.8);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-main {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--espresso);
+    }
+
+    .price-mrp {
+      margin-left: 6px;
+      font-size: 12px;
+      color: var(--taupe);
+      text-decoration: line-through;
+    }
+
+    .price-off {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--terracotta);
+    }
+
+    .size-row {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .size-btn {
+      padding: 6px 0;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      color: var(--taupe);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .size-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--espresso);
+    }
+
+    .size-btn.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--canvas);
+    }
+
+    .add-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--espresso);
+      color: var(--canvas);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--terracotta);
+    }
+
+    /* Quick View Modal & Slide-Over Bag Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(28, 24, 22, 0.44);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 28px 80px rgba(28, 24, 22, 0.24);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .modal-grid {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+      }
+    }
+
+    .close-circle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--white);
+      color: var(--espresso);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(28, 24, 22, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: var(--canvas);
+      border-left: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-header {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+    }
+
+    .bag-item {
+      display: flex;
+      gap: 14px;
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bag-thumb {
+      width: 68px;
+      height: 92px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #E6DFD5;
+      flex-shrink: 0;
+    }
+
+    .bag-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+
+    .drawer-footer {
+      padding: 20px 22px;
+      background: var(--linen);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .footer {
+      background: var(--linen);
+      border-top: 1px solid var(--hairline);
+      padding: 40px 0;
+      font-size: 12px;
+      color: var(--taupe);
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo" aria-label="Juliet Royal Creations Home">
+        <span class="wordmark">JULIET</span>
+        <span class="submark">ROYAL CREATIONS</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/">Home</a>
+          <a href="./collection.html" class="active">Collection</a>
+        </nav>
+
+        <button type="button" class="bag-trigger" id="openBagBtn">
+          <span class="bag-label">Bag</span>
+          <span class="bag-badge" id="bagCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Editorial Page Header & Outlined Watermark -->
+  <section class="hero-header">
+    <div class="watermark-layer" aria-hidden="true">
+      <span class="watermark-text">JULIET</span>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">THE COMPLETE ARCHIVE</span>
+      <h1 class="hero-title">The Juliet Royal Collection</h1>
+      <p class="hero-desc">
+        An intimate archive of 100% pure breathable cotton nighties, hand-crafted
+        embroidered yokes, full-open nursing silhouettes, piped loungewear sets,
+        and bridal trousseau editions—curated exclusively between ₹1,500 and ₹3,000.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Filter & Sort Bar -->
+  <section class="toolbar-wrap">
+    <div class="container">
+      <div class="toolbar-row">
+        <div class="pill-group" id="categoryPills"></div>
+
+        <div class="pill-group">
+          <input type="file" id="folderPicker" webkitdirectory directory multiple accept="image/*" hidden />
+          <input type="file" id="multiPhotoPicker" multiple accept="image/*" hidden />
+          <button type="button" class="action-btn" id="loadFolderBtn">Load Photo Folder</button>
+          <button type="button" class="action-btn" id="pickPhotosBtn">Pick Local Photos</button>
+          <button type="button" class="action-btn" id="restoreArchiveBtn" style="display:none;">Restore Archive</button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="pill-group" id="priceTierPills"></div>
+
+        <div class="pill-group">
+          <span class="meta-label" id="liveCountLabel">40 Pieces</span>
+          <button type="button" class="action-btn" id="shufflePricesBtn">Shuffle Prices (₹1.5k–₹3k)</button>
+          <select class="sort-select" id="sortSelect" aria-label="Sort collection">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Sort: Price: Low to High</option>
+            <option value="price-desc">Sort: Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 4-Column Responsive Product Grid -->
+  <main class="container grid-section">
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>&copy; 2026 Juliet Royal Creations. Crafted in India.</span>
+      <span style="letter-spacing:0.14em;text-transform:uppercase;font-size:10px;">100% Pure Combed Cotton &bull; Heritage Archive (₹1,500–₹3,000)</span>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="overlay" id="quickViewOverlay" role="dialog" aria-modal="true">
+    <div class="modal-box" id="quickViewContent"></div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-overlay" id="bagDrawerOverlay" role="dialog" aria-modal="true">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;">Your Shopping Bag</h2>
+          <p class="meta-label" id="drawerSubCount">0 Pieces Selected</p>
+        </div>
+        <button type="button" class="close-circle" style="position:static;" id="closeBagBtn">&times;</button>
+      </div>
+      <div class="drawer-body" id="bagItemsList"></div>
+      <div class="drawer-footer" id="bagFooter"></div>
+    </aside>
+  </div>
+
+  <script>
+    const PHOTO_FILES = [
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s.png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (1).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk.png",
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l.png",
+      "Gemini_Generated_Image_fptkgafptkgafptk.png",
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (3).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (6).png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l.png",
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (5).png",
+      "Gemini_Generated_Image_n004lgn004lgn004.png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (4).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (4).png",
+      "Gemini_Generated_Image_n004lgn004lgn004 (3).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (2).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (3).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (5).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (7).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (8).png",
+      "Gemini_Generated_Image_22zkj522zkj522zk (9).png",
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (1).png",
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (2).png",
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (4).png",
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (5).png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (5).png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (1).png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (2).png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (6).png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (7).png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (8).png",
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (9).png",
+      "Gemini_Generated_Image_n004lgn004lgn004 (1).png",
+      "Gemini_Generated_Image_n004lgn004lgn004 (2).png",
+      "Gemini_Generated_Image_n004lgn004lgn004 (4).png",
+      "Gemini_Generated_Image_n004lgn004lgn004 (5).png",
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (8).png",
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (1).png",
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (2).png",
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (4).png",
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (6).png",
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (7).png"
+    ];
+
+    const META = {
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s.png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Dusty Rose Jacquard Resham-Yoke Cotton Nighty", "Soft dusty-rose self-motif pure cotton maxi nighty finished with ivory and terracotta resham floral embroidery."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (1).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Slate Lotus Block-Print Cotton Pyjama Set", "Soft slate-teal pure cotton short-sleeve shirt and pyjama set block-printed with warm beige lotus motifs."],
+      "Gemini_Generated_Image_22zkj522zkj522zk.png": ["Full Open & Zips", "FULL-OPEN & NURSING", "Peach-Terracotta Blossom Frill-Placket Nighty", "Sunlit peach-terracotta floral pure cotton nighty tailored with a ruffled collar and front button placket."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l.png": ["Gift Boxes", "FESTIVE GIFT EDIT", "Champagne Blush Bridal Robe & Slip Gift Set", "Trousseau gift-boxed ensemble pairing a champagne-blush slip gown with a Chantilly-lace belted wrap robe."],
+      "Gemini_Generated_Image_fptkgafptkgafptk.png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Indigo & Terracotta Blossom Yoke Cotton Nighty", "Deep indigo pure cotton maxi nighty printed with terracotta florals and detailed with an embroidered yoke."],
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (3).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Terracotta Botanical Drawstring Cotton Kaftan", "Airy rust-terracotta floral block-print pure cotton kaftan cinched gently with a tasseled waist tie."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (6).png": ["Full Open & Zips", "FULL-OPEN & NURSING", "Taupe-Mauve Crochet Lace Dual-Zip Nursing Nighty", "Serene taupe-mauve pure cotton nursing nighty featuring bodice pintucks, lace trim, and twin concealed zips."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l.png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Warm Cream & Ochre Paisley Pintuck Nighty", "Warm cream pure cotton maxi nighty in heirloom ochre-madder paisley print with fine vertical yoke pintucks."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (5).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Sage Olive Sunflower Collared Pyjama Set", "Relaxed two-piece sage olive pure cotton lounge shirt and straight-fit pyjama trousers edged in cream piping."],
+      "Gemini_Generated_Image_n004lgn004lgn004.png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Indigo & Ivory Crochet-Trim Embroidered Nighty", "Classic indigo and warm ivory floral cotton nighty accented with heirloom cream crochet lace edging."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (4).png": ["Full Open & Zips", "FULL-OPEN & NURSING", "Sage Olive Dobby-Cotton Concealed-Zip Nighty", "Breathable sage-green textured dobby cotton feeding nighty with ivory resham yoke and dual nursing zips."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (4).png": ["Gift Boxes", "FESTIVE GIFT EDIT", "Blush Satin & Ivory Lace Bridal Gift Box Edition", "Presented in our keepsake linen trousseau box—pairing a champagne-blush lounge slip with a lace-trimmed robe."],
+      "Gemini_Generated_Image_n004lgn004lgn004 (3).png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Warm Ivory Mulmul Terracotta-Yoke Nighty", "Unbleached warm ivory mulmul cotton nighty highlighted with terracotta floral yoke embroidery and pintucks."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (2).png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Charcoal Slate & Cream Blossom Yoke Nighty", "Refined slate-charcoal pure cotton maxi nighty printed with cream meadow florals and embroidered yoke."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (3).png": ["Full Open & Zips", "FULL-OPEN & NURSING", "Sand Woven Check Full-Open Buttoned Nighty", "Yarn-dyed sand and taupe checked cotton nighty tailored with a full-length front button placket."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (5).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Cinnamon Terracotta Border Drawstring Kaftan", "Earthy cinnamon-brown woven cotton kaftan framed with cream geometric border detailing and waist tie."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (7).png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Forest Green Trailing-Floral Embroidered Nighty", "Deep forest-green pure cotton nighty printed with cream trailing florals and an embroidered square yoke."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (8).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Terracotta Rose Yarn-Dyed Striped Pyjama Set", "Breathable terracotta-rose and ivory striped cotton long-sleeve shirt and relaxed pyjama trousers."],
+      "Gemini_Generated_Image_22zkj522zkj522zk (9).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Ivory & Sage Buta Pintuck Short Lounge Dress", "Airy ivory cotton knee-length lounge dress block-printed with sage-olive florals and crochet trim."],
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (1).png": ["Full Open & Zips", "FULL-OPEN & NURSING", "Sage Floral Crochet-Yoke Full-Open Nighty", "Soft sage-green cotton nighty in an ochre floral block print with crochet lace yoke and full button placket."],
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (2).png": ["Full Open & Zips", "FULL-OPEN & NURSING", "Ivory Rose Botanical Concealed-Zip Nighty", "Warm ivory pure cotton nighty printed with rose botanical stems and discreet nursing zipper ease."],
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (4).png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Mulberry Wine Gold-Resham Yoke Cotton Nighty", "Rich mulberry-wine pure cotton nighty accented with warm gold and ivory floral threadwork."],
+      "Gemini_Generated_Image_jq8sjgjq8sjgjq8s (5).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Ochre & Rust Floral Vine Piped Pyjama Set", "Warm mustard-ochre cotton long-sleeve shirt and trouser set covered in rust-red floral vines."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (5).png": ["Gift Boxes", "FESTIVE GIFT EDIT", "Petal Rose Scalloped-Lace Trousseau Gift Set", "Festive bridal gift-box edition featuring a petal-rose full-length gown and scalloped lace belted robe."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (1).png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Dusty Rose Ivory-Threadwork Pintuck Nighty", "Soft dusty terracotta-rose pure cotton nighty adorned with ivory floral embroidery and bodice pintucks."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (2).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Indigo Marigold Block-Print Cotton Pyjama Set", "Deep indigo pure cotton short-sleeve notched-collar shirt and straight pyjama set with cream piping."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (6).png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Ochre Blossom Embroidered Yoke Cotton Nighty", "Breathable mustard-ochre floral cotton nighty finished with an ivory hand-embroidered square yoke."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (7).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Ivory Madder-Vine Embroidered Short Lounge Dress", "Crisp ivory cotton knee-length lounge dress printed with madder-red floral vines and slit placket."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (8).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Aubergine Marigold Drawstring Lounge Kaftan", "Fluid aubergine cotton kaftan patterned in marigold florals with a tasseled waist drawstring."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (9).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Terracotta Meadow Piped Cotton Pyjama Set", "Two-piece terracotta floral cotton shirt and pyjama set tailored with a notched lapel collar and cream piping."],
+      "Gemini_Generated_Image_n004lgn004lgn004 (1).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Honey Lotus Lace-Trimmed Cotton Kaftan", "Sunlit honey-yellow floral cotton kaftan detailed with an embroidered slit neckline and ivory lace trim."],
+      "Gemini_Generated_Image_n004lgn004lgn004 (2).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Dusty Lavender Botanical Cotton Pyjama Set", "Relaxed two-piece lavender-mauve floral cotton pyjama set finished with cream contrast piping."],
+      "Gemini_Generated_Image_n004lgn004lgn004 (4).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Cream & Terracotta Vine Short Lounge Dress", "Airy cream cotton short lounge dress featuring warm terracotta floral block prints."],
+      "Gemini_Generated_Image_n004lgn004lgn004 (5).png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Blush Rose Rust-Floral Yoke Cotton Nighty", "Soft blush-rose pure cotton nighty in a rust floral print beneath a floral-embroidered curved yoke."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (8).png": ["Gift Boxes", "FESTIVE GIFT EDIT", "Royal Champagne Lace Robe & Gown Gift Box", "Signature festive keepsake gift box pairing a champagne-blush slip nightgown with a floor-length lace robe."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (1).png": ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE", "Midnight Indigo Cream-Vine Yoke Cotton Nighty", "Deep midnight-indigo pure cotton nighty printed with cream floral vines and contrast embroidered yoke."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (2).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Sandstone Terracotta-Yoke Short Lounge Dress", "Textured sandstone-beige cotton short lounge dress adorned with terracotta floral yoke embroidery."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (3).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Oatmeal Rust-Blossom Embroidered Lounge Dress", "Soft oatmeal-beige pure cotton short lounge dress featuring rust floral threadwork on the yoke."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (4).png": ["Full Open & Zips", "FULL-OPEN & NURSING", "Dusty Mauve Pleated Concealed-Zip Nighty", "Solid dusty-mauve pure cotton nighty designed with tailored front pleats and dual concealed nursing zippers."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (6).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Cinnamon Ivory-Floral Crochet Cotton Kaftan", "Warm cinnamon-rust cotton kaftan printed with ivory florals, crochet lace edging, and drawstring waist."],
+      "Gemini_Generated_Image_pk6l6qpk6l6qpk6l (7).png": ["Full Open & Zips", "FULL-OPEN & NURSING", "Cocoa Golden-Buti Full-Open Buttoned Nighty", "Deep cocoa-brown pure cotton nighty scattered with golden-beige floral butis and wooden button placket."],
+      "Gemini_Generated_Image_mj5lpemj5lpemj5l (3).png": ["Loungewear Sets", "RELAXED LOUNGEWEAR", "Indigo Marigold Atelier Reserve Pyjama Set", "Heritage indigo pure cotton lounge shirt and straight-cut trouser ensemble finished with cream-piped lapels."]
+    };
+
+    const PRICE_STEPS = [
+      1500, 1550, 1590, 1650, 1690, 1750, 1790, 1850, 1890, 1950, 1990,
+      2050, 2100, 2150, 2190, 2250, 2290, 2350, 2390, 2450, 2490,
+      2550, 2590, 2650, 2690, 2750, 2790, 2850, 2890, 2950, 3000
+    ];
+
+    const CATEGORIES = ["All", "Cotton Nighties", "Loungewear Sets", "Full Open & Zips", "Gift Boxes"];
+    const TIERS = [
+      { id: "all", label: "All (₹1.5k–₹3k)", min: 1500, max: 3000 },
+      { id: "1500-2000", label: "₹1,500–₹2,000", min: 1500, max: 2000 },
+      { id: "2001-2500", label: "₹2,001–₹2,500", min: 2001, max: 2500 },
+      { id: "2501-3000", label: "₹2,501–₹3,000", min: 2501, max: 3000 }
+    ];
+    const SIZES = ["M", "L", "XL", "XXL"];
+
+    const state = {
+      activeCategory: "All",
+      priceTier: "all",
+      sortBy: "featured",
+      shuffleRound: 0,
+      customFiles: null,
+      selectedSizes: {},
+      bag: []
+    };
+
+    function formatINR(n) {
+      return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+    }
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getPrice(filename, idx) {
+      const h = hashSeed(filename + "::idx-" + idx + "::round-" + state.shuffleRound);
+      return PRICE_STEPS[h % PRICE_STEPS.length];
+    }
+
+    function buildItems() {
+      const source = state.customFiles || PHOTO_FILES.map(f => ({ name: f, url: "./images/collection/" + encodeURIComponent(f) }));
+      const fallbacks = [
+        ["Cotton Nighties", "100% PURE COTTON • HAND-CRAFTED YOKE"],
+        ["Loungewear Sets", "RELAXED LOUNGEWEAR"],
+        ["Full Open & Zips", "FULL-OPEN & NURSING"],
+        ["Gift Boxes", "FESTIVE GIFT EDIT"]
+      ];
+      return source.map((entry, idx) => {
+        const m = META[entry.name];
+        const fb = fallbacks[idx % fallbacks.length];
+        const category = m ? m[0] : fb[0];
+        const microLabel = m ? m[1] : fb[1];
+        const title = m ? m[2] : ("Juliet Archive Edition No. " + String(idx + 1).padStart(2, "0"));
+        const note = m ? m[3] : "Crafted in 100% pure breathable combed cotton with relaxed Indian lounge sizing and side utility pocket.";
+        const price = getPrice(entry.name, idx);
+        const mrp = price <= 1990 ? 2699 : price <= 2490 ? 3299 : 3699;
+        return {
+          id: "item-" + idx,
+          index: idx,
+          filename: entry.name,
+          imageSrc: entry.url,
+          category,
+          microLabel,
+          title,
+          note,
+          price,
+          mrp,
+          discount: Math.round(((mrp - price) / mrp) * 100)
+        };
+      });
+    }
+
+    function renderAll() {
+      const allItems = buildItems();
+      const counts = { "All": allItems.length, "Cotton Nighties": 0, "Loungewear Sets": 0, "Full Open & Zips": 0, "Gift Boxes": 0 };
+      allItems.forEach(it => { counts[it.category] = (counts[it.category] || 0) + 1; });
+
+      // Category pills
+      const catEl = document.getElementById("categoryPills");
+      catEl.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" class="filter-pill ${state.activeCategory === cat ? "active" : ""}" data-cat="${cat}">
+          <span>${cat}</span>
+          <span class="pill-count">${counts[cat] || 0}</span>
+        </button>
+      `).join("");
+      catEl.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => { state.activeCategory = btn.dataset.cat; renderAll(); };
+      });
+
+      // Price tier pills
+      const tierEl = document.getElementById("priceTierPills");
+      tierEl.innerHTML = `<span class="meta-label">Price Tier:</span>` + TIERS.map(t => `
+        <button type="button" class="tier-pill ${state.priceTier === t.id ? "active" : ""}" data-tier="${t.id}">${t.label}</button>
+      `).join("");
+      tierEl.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => { state.priceTier = btn.dataset.tier; renderAll(); };
+      });
+
+      const activeTier = TIERS.find(t => t.id === state.priceTier) || TIERS[0];
+      let filtered = allItems.filter(it =>
+        (state.activeCategory === "All" || it.category === state.activeCategory) &&
+        it.price >= activeTier.min && it.price <= activeTier.max
+      );
+
+      if (state.sortBy === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      else if (state.sortBy === "price-desc") filtered.sort((a, b) => b.price - a.price);
+
+      document.getElementById("liveCountLabel").textContent = `Showing ${filtered.length} of ${allItems.length} Pieces`;
+
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = filtered.map(it => {
+        const selSize = state.selectedSizes[it.id] || "M";
+        return `
+          <article class="card">
+            <div class="card-media" data-qv="${it.id}">
+              <img src="${it.imageSrc}" alt="${it.title}" loading="lazy" onerror="this.outerHTML='<div class=\\'media-fallback\\'><strong>JULIET</strong><span style=\\'font-size:11px;margin-top:4px;\\'>Use Load Photo Folder above</span></div>'" />
+              <span class="card-badge">${it.category}</span>
+              <span class="quickview-pill">Quick View</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <p class="micro-tag">${it.microLabel}</p>
+                <h2 class="card-title" data-qv="${it.id}">${it.title}</h2>
+                <p class="card-note">${it.note}</p>
+              </div>
+              <div class="card-footer">
+                <div class="price-row">
+                  <div>
+                    <span class="price-main">${formatINR(it.price)}</span>
+                    <span class="price-mrp">${formatINR(it.mrp)}</span>
+                  </div>
+                  <span class="price-off">${it.discount}% OFF</span>
+                </div>
+                <div class="size-row">
+                  ${SIZES.map(sz => `<button type="button" class="size-btn ${selSize === sz ? "active" : ""}" data-id="${it.id}" data-sz="${sz}">${sz}</button>`).join("")}
+                </div>
+                <button type="button" class="add-btn" data-add="${it.id}">Add to Bag (${selSize})</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-sz]").forEach(btn => {
+        btn.onclick = () => { state.selectedSizes[btn.dataset.id] = btn.dataset.sz; renderAll(); };
+      });
+      grid.querySelectorAll("[data-add]").forEach(btn => {
+        btn.onclick = () => {
+          const item = allItems.find(x => x.id === btn.dataset.add);
+          if (item) addToBag(item, state.selectedSizes[item.id] || "M");
+        };
+      });
+      grid.querySelectorAll("[data-qv]").forEach(el => {
+        el.onclick = () => {
+          const item = allItems.find(x => x.id === el.dataset.qv);
+          if (item) openQuickView(item);
+        };
+      });
+    }
+
+    function openQuickView(item) {
+      let qvSize = state.selectedSizes[item.id] || "M";
+      const overlay = document.getElementById("quickViewOverlay");
+      const box = document.getElementById("quickViewContent");
+
+      function drawModal() {
+        box.innerHTML = `
+          <button type="button" class="close-circle" id="closeQvBtn">&times;</button>
+          <div class="modal-grid">
+            <div style="background:#fff;padding:10px;border-radius:18px;border:1px solid var(--hairline);">
+              <div style="aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#E6DFD5;">
+                <img src="${item.imageSrc}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%;" />
+              </div>
+            </div>
+            <div style="padding-top:6px;">
+              <span class="meta-label">${item.category} &bull; ${item.microLabel}</span>
+              <h2 style="margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500;line-height:1.12;">${item.title}</h2>
+              <div style="margin-top:12px;display:flex;align-items:baseline;gap:10px;">
+                <span style="font-size:24px;font-weight:500;">${formatINR(item.price)}</span>
+                <span class="price-mrp">${formatINR(item.mrp)}</span>
+                <span class="price-off">${item.discount}% OFF</span>
+              </div>
+              <p style="margin-top:14px;font-size:14px;line-height:1.65;color:var(--taupe);">${item.note}</p>
+              <div style="margin-top:20px;">
+                <span class="meta-label">Select Size</span>
+                <div class="size-row" style="margin-top:8px;">
+                  ${SIZES.map(sz => `<button type="button" class="size-btn ${qvSize === sz ? "active" : ""}" data-qvsz="${sz}" style="padding:10px 0;">${sz}</button>`).join("")}
+                </div>
+              </div>
+              <button type="button" class="add-btn" id="qvAddBtn" style="margin-top:18px;padding:14px;font-size:13px;">Add to Bag &bull; ${formatINR(item.price)}</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("closeQvBtn").onclick = () => overlay.classList.remove("open");
+        box.querySelectorAll("[data-qvsz]").forEach(b => {
+          b.onclick = () => { qvSize = b.dataset.qvsz; state.selectedSizes[item.id] = qvSize; drawModal(); };
+        });
+        document.getElementById("qvAddBtn").onclick = () => {
+          overlay.classList.remove("open");
+          addToBag(item, qvSize);
+        };
+      }
+      drawModal();
+      overlay.classList.add("open");
+    }
+
+    function addToBag(item, size) {
+      const key = item.filename + "-" + size;
+      const existing = state.bag.find(x => x.key === key);
+      if (existing) existing.qty += 1;
+      else state.bag.push({ key, item, size, qty: 1 });
+      renderBag();
+      document.getElementById("bagDrawerOverlay").classList.add("open");
+    }
+
+    function renderBag() {
+      const totalItems = state.bag.reduce((s, x) => s + x.qty, 0);
+      const subtotal = state.bag.reduce((s, x) => s + x.item.price * x.qty, 0);
+      const badge = document.getElementById("bagCountBadge");
+      badge.textContent = totalItems;
+      badge.classList.toggle("has-items", totalItems > 0);
+      document.getElementById("drawerSubCount").textContent = `${totalItems} ${totalItems === 1 ? "Piece" : "Pieces"} Selected`;
+
+      const list = document.getElementById("bagItemsList");
+      if (state.bag.length === 0) {
+        list.innerHTML = `<p style="text-align:center;color:var(--taupe);padding:48px 12px;font-size:14px;">Your Shopping Bag is currently empty.</p>`;
+      } else {
+        list.innerHTML = state.bag.map(entry => `
+          <div class="bag-item">
+            <div class="bag-thumb"><img src="${entry.item.imageSrc}" alt="${entry.item.title}" /></div>
+            <div style="flex:1;min-width:0;">
+              <h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;">${entry.item.title}</h3>
+              <p class="meta-label" style="margin-top:4px;">Size: ${entry.size} &bull; Qty: ${entry.qty}</p>
+              <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:500;font-size:14px;">${formatINR(entry.item.price * entry.qty)}</span>
+                <button type="button" data-rm="${entry.key}" style="border:none;background:none;color:var(--terracotta);font-size:12px;cursor:pointer;">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+        list.querySelectorAll("[data-rm]").forEach(btn => {
+          btn.onclick = () => {
+            state.bag = state.bag.filter(x => x.key !== btn.dataset.rm);
+            renderBag();
+          };
+        });
+      }
+
+      document.getElementById("bagFooter").innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:500;margin-bottom:14px;">
+          <span>Subtotal</span>
+          <span>${formatINR(subtotal)}</span>
+        </div>
+        <button type="button" class="add-btn" onclick="alert('Thank you! Your Juliet Royal Creations boutique reservation has been noted.')">Proceed to Checkout</button>
+      `;
+    }
+
+    function handlePickedFiles(files) {
+      if (!files || !files.length) return;
+      const valid = Array.from(files).filter(f => f.type.startsWith("image/") || /\.(png|jpe?g|webp|avif)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name));
+      if (!valid.length) return;
+      state.customFiles = valid.map(f => ({ name: f.name, url: URL.createObjectURL(f) }));
+      document.getElementById("restoreArchiveBtn").style.display = "inline-flex";
+      renderAll();
+    }
+
+    document.getElementById("loadFolderBtn").onclick = () => document.getElementById("folderPicker").click();
+    document.getElementById("pickPhotosBtn").onclick = () => document.getElementById("multiPhotoPicker").click();
+    document.getElementById("folderPicker").onchange = e => handlePickedFiles(e.target.files);
+    document.getElementById("multiPhotoPicker").onchange = e => handlePickedFiles(e.target.files);
+    document.getElementById("restoreArchiveBtn").onclick = () => {
+      state.customFiles = null;
+      document.getElementById("restoreArchiveBtn").style.display = "none";
+      renderAll();
+    };
+    document.getElementById("shufflePricesBtn").onclick = () => { state.shuffleRound += 1; renderAll(); };
+    document.getElementById("sortSelect").onchange = e => { state.sortBy = e.target.value; renderAll(); };
+    document.getElementById("openBagBtn").onclick = () => document.getElementById("bagDrawerOverlay").classList.add("open");
+    document.getElementById("closeBagBtn").onclick = () => document.getElementById("bagDrawerOverlay").classList.remove("open");
+    document.getElementById("quickViewOverlay").onclick = e => { if (e.target.id === "quickViewOverlay") e.target.classList.remove("open"); };
+    document.getElementById("bagDrawerOverlay").onclick = e => { if (e.target.id === "bagDrawerOverlay") e.target.classList.remove("open"); };
+
+    renderAll();
+    renderBag();
+  </script>
+</body>
+</html>
