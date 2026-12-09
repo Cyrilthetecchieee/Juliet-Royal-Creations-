@@ -34,14 +34,16 @@ export function getVariantStockStatus(
     };
   }
 
-  let hash = 0;
-  const seed = `${product.id}:${size}`;
-  for (let i = 0; i < seed.length; i++) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  let unitsLeft = product.sizeStock?.[size];
+  if (typeof unitsLeft !== "number") {
+    let hash = 0;
+    const seed = `${product.id}:${size}`;
+    for (let i = 0; i < seed.length; i++) {
+      hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+    }
+    // Realistic boutique stock between 2 and 11 units per size
+    unitsLeft = (hash % 10) + 2;
   }
-
-  // Realistic boutique stock between 2 and 11 units per size
-  const unitsLeft = (hash % 10) + 2;
   const isLowStock = unitsLeft <= 4;
 
   return {
