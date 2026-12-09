@@ -11,6 +11,7 @@ import {
 } from "@/types/commerce";
 import { PRODUCTS } from "@/data/products";
 import {
+  firestoreCommitAtomic,
   firestoreGetDocument,
   firestoreUpsertDocument,
   isFirestoreCloudConfigured,
@@ -809,6 +810,110 @@ export async function updateOrderPaymentState(
   };
 
   return saveOrder(nextOrder);
+}
+
+/**
+ * Atomically marks an order PAID, sets gatewayPaymentId + paidAt, promotes
+ * UNCONFIRMED -> PACKING, and appends Milestone 1 (Order Confirmed) to
+ * `trackingEvents` if not already recorded.
+ */
+export async function markOrderPaidAndConfirmedAtomic(params: {
+  orderId: string;
+  captureId: string;
+  gatewayOrderId?: string | null;
+  payer?: OrderDocument["payer"];
+  rawCode?: string;
+  rawStatus?: string;
+}): Promise<{ order: OrderDocument; milestoneInserted: boolean } | null> {
+  const ledger = readLedger();
+  const existing =
+    ledger.orders[params.orderId] ?? (await getOrderByIdOrNumber(params.orderId));
+  if (!existing) return null;
+
+  const nowIso = new Date().toISOString();
+  const nextFulfillment: FulfillmentStatus =
+    existing.fulfillmentStatus === "UNCONFIRMED"
+      ? "PACKING"
+      : existing.fulfillmentStatus;
+
+  const updatedOrder: OrderDocument = {
+    ...existing,
+    paymentStatus: "PAID",
+    gatewayPaymentId: params.captureId,
+    gatewayOrderId:
+      params.gatewayOrderId !== undefined
+        ? params.gatewayOrderId
+        : existing.gatewayOrderId,
+    fulfillmentStatus: nextFulfillment,
+    paidAt: existing.paidAt || nowIso,
+    payer: params.payer ?? existing.payer ?? null,
+    updatedAt: nowIso,
+  };
+
+  const milestoneEventId = buildDeterministicTrackingEventId(
+    existing.orderId,
+    existing.createdAt,
+    "ORDER_CONFIRMED",
+    "Madurai Studio"
+  );
+
+  // Also check if any step-1 event already exists for this order
+  const hasStepOne =
+    Boolean(ledger.trackingEvents[milestoneEventId]) ||
+    Object.values(ledger.trackingEvents).some(
+      (ev) => ev.orderId === existing.orderId && ev.normalizedStep === 1
+    );
+
+  const milestoneEvent: TrackingEventDocument | null = hasStepOne
+    ? null
+    : {
+        eventId: milestoneEventId,
+        awb: existing.awb || "PENDING",
+        orderId: existing.orderId,
+        timestamp: nowIso,
+        rawCode: params.rawCode || "PAYMENT_CAPTURED",
+        rawStatus:
+          params.rawStatus ||
+          `PayPal payment captured (${params.captureId})`,
+        normalizedStatus: nextFulfillment,
+        normalizedStep: 1,
+        buyerTitle: "Order Confirmed",
+        buyerSubtitle:
+          "Your order has been verified and sent to our Madurai studio.",
+        location: "Madurai, Tamil Nadu",
+        isExceptionScan: false,
+      };
+
+  ledger.orders[updatedOrder.orderId] = updatedOrder;
+  if (milestoneEvent) {
+    ledger.trackingEvents[milestoneEvent.eventId] = milestoneEvent;
+  }
+  writeLedger(ledger);
+
+  const writes = [
+    {
+      collection: "orders",
+      docId: updatedOrder.orderId,
+      data: updatedOrder,
+      serverTimestampFields: ["paidAt"],
+    },
+    ...(milestoneEvent
+      ? [
+          {
+            collection: "trackingEvents",
+            docId: milestoneEvent.eventId,
+            data: milestoneEvent,
+          },
+        ]
+      : []),
+  ];
+
+  await firestoreCommitAtomic(writes);
+
+  return {
+    order: updatedOrder,
+    milestoneInserted: Boolean(milestoneEvent),
+  };
 }
 
 export async function saveShipment(

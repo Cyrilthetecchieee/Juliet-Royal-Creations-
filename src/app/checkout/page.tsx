@@ -22,6 +22,7 @@ import Footer from "@/components/Footer";
 import CatalogImage from "@/components/CatalogImage";
 import DeliveryPromiseWidget from "@/components/commerce/DeliveryPromiseWidget";
 import PaymentGatewayModal from "@/components/commerce/PaymentGatewayModal";
+import PayPalCheckoutButton from "@/components/checkout/PayPalCheckoutButton";
 import { FREE_SHIPPING_THRESHOLD, formatINR } from "@/data/products";
 import { useShop } from "@/context/ShopContext";
 import {
@@ -149,9 +150,42 @@ export default function CheckoutPage() {
     }
   };
 
+  const validateRecipientAndShipping = useCallback((): string | null => {
+    if (cart.length === 0) {
+      return "Your shopping bag is empty.";
+    }
+    if (name.trim().length < 2) {
+      return "Please enter the recipient's full name in Step 1 before paying with PayPal.";
+    }
+    const cleanPhone = phone.replace(/\D/g, "").slice(-10);
+    if (!/^[6-9][0-9]{9}$/.test(cleanPhone)) {
+      return "Please enter a valid 10-digit Indian mobile number in Step 1.";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return "Please enter a valid email address in Step 1 for order updates.";
+    }
+    if (!/^[1-9][0-9]{5}$/.test(pincode.trim())) {
+      return "Please enter a valid 6-digit delivery pincode in Step 2.";
+    }
+    if (serviceQuote && !serviceQuote.serviceable) {
+      return (
+        serviceQuote.prepaidOnlyReason ||
+        "Delivery is currently not serviceable to this pincode."
+      );
+    }
+    if (line1.trim().length < 5) {
+      return "Please enter your complete house / street shipping address in Step 2.";
+    }
+    return null;
+  }, [cart.length, email, line1, name, phone, pincode, serviceQuote]);
+
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+
+    if (paymentMethod === "PAYPAL") {
+      return;
+    }
 
     // If user already created an order whose payment failed, retry directly!
     if (failedOrderSession && paymentMethod === "PREPAID") {
@@ -575,6 +609,38 @@ export default function CheckoutPage() {
                       </div>
                     </label>
 
+                    {/* PAYPAL */}
+                    <label
+                      className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition-all ${
+                        paymentMethod === "PAYPAL"
+                          ? "border-[#8C4A3B] bg-[#F8F7F2]"
+                          : "border-[#E6DFD5] bg-white hover:border-[#8C4A3B]/40"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        checked={paymentMethod === "PAYPAL"}
+                        onChange={() => setPaymentMethod("PAYPAL")}
+                        className="mt-1 accent-[#8C4A3B]"
+                      />
+                      <div className="flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="flex items-center gap-2 text-sm font-semibold text-[#1C1816]">
+                            <ShieldCheck className="h-4 w-4 text-[#8C4A3B]" />
+                            PayPal (Cards &amp; PayPal Wallet)
+                          </span>
+                          <span className="rounded-full bg-[#F3EFE7] border border-[#E6DFD5] px-2.5 py-0.5 text-[10.5px] font-medium text-[#8C4A3B]">
+                            Instant Confirmation &bull; No COD Fee
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-[#6E635C]">
+                          Pay securely via PayPal Express Checkout with buyer
+                          protection and server-verified pricing.
+                        </p>
+                      </div>
+                    </label>
+
                     {/* COD */}
                     <label
                       className={`flex items-start gap-3.5 rounded-2xl border p-4 transition-all ${
@@ -795,20 +861,56 @@ export default function CheckoutPage() {
                     </div>
                   )}
 
-                  <button
-                    type="submit"
-                    disabled={submitting || Boolean(serviceQuote && !serviceQuote.serviceable)}
-                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1C1816] py-4 px-6 text-sm font-medium tracking-[0.04em] text-[#F8F7F2] transition-colors hover:bg-[#8C4A3B] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {submitting ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Sparkles className="h-4 w-4" />
-                    )}
-                    {paymentMethod === "COD"
-                      ? `Place COD Order • ${formatINR(grandTotal)}`
-                      : `Proceed to Secure Payment • ${formatINR(grandTotal)}`}
-                  </button>
+                  {paymentMethod === "PAYPAL" ? (
+                    <div className="mt-5">
+                      <PayPalCheckoutButton
+                        orderId={failedOrderSession?.orderId ?? null}
+                        customer={{ name, phone, email }}
+                        shippingAddress={{
+                          line1,
+                          line2,
+                          landmark,
+                          city,
+                          state: stateName,
+                          pincode,
+                        }}
+                        items={cart.map((item) => ({
+                          productId: item.product.id,
+                          size: item.size,
+                          qty: item.quantity,
+                        }))}
+                        couponCode={appliedCoupon}
+                        grandTotalInr={grandTotal}
+                        disabled={Boolean(
+                          serviceQuote && !serviceQuote.serviceable
+                        )}
+                        onBeforeCreate={validateRecipientAndShipping}
+                        onSuccess={({ orderId }) => {
+                          clearCart();
+                          router.push(`/track/${orderId}?placed=true`);
+                        }}
+                        onSwitchPaymentMethod={() => setPaymentMethod("PREPAID")}
+                      />
+                    </div>
+                  ) : (
+                    <button
+                      type="submit"
+                      disabled={
+                        submitting ||
+                        Boolean(serviceQuote && !serviceQuote.serviceable)
+                      }
+                      className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1C1816] py-4 px-6 text-sm font-medium tracking-[0.04em] text-[#F8F7F2] transition-colors hover:bg-[#8C4A3B] disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {submitting ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Sparkles className="h-4 w-4" />
+                      )}
+                      {paymentMethod === "COD"
+                        ? `Place COD Order • ${formatINR(grandTotal)}`
+                        : `Proceed to Secure Payment • ${formatINR(grandTotal)}`}
+                    </button>
+                  )}
 
                   <div className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-[#6E635C]">
                     <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#8C4A3B]" />

@@ -11,6 +11,7 @@ interface FirestoreValue {
   booleanValue?: boolean;
   integerValue?: string;
   doubleValue?: number;
+  timestampValue?: string;
   stringValue?: string;
   arrayValue?: { values?: FirestoreValue[] };
   mapValue?: { fields?: Record<string, FirestoreValue> };
@@ -66,6 +67,7 @@ function fromFirestoreValue(fv: FirestoreValue): unknown {
   if (typeof fv.booleanValue === "boolean") return fv.booleanValue;
   if (typeof fv.integerValue === "string") return Number(fv.integerValue);
   if (typeof fv.doubleValue === "number") return fv.doubleValue;
+  if (typeof fv.timestampValue === "string") return fv.timestampValue;
   if (typeof fv.stringValue === "string") return fv.stringValue;
   if (fv.arrayValue) {
     return (fv.arrayValue.values ?? []).map(fromFirestoreValue);
@@ -197,5 +199,69 @@ export async function firestoreGetDocument<T>(
     return fromFirestoreValue({ mapValue: { fields: json.fields } }) as T;
   } catch {
     return null;
+  }
+}
+
+export interface FirestoreAtomicWrite {
+  collection: string;
+  docId: string;
+  data: object;
+  serverTimestampFields?: string[];
+}
+
+/**
+ * Performs an atomic multi-document commit in Cloud Firestore REST v1 (`:commit`)
+ * when Service Account credentials are available, or parallel PATCH writes when
+ * using a Web API key.
+ */
+export async function firestoreCommitAtomic(
+  writes: FirestoreAtomicWrite[]
+): Promise<boolean> {
+  if (!isFirestoreCloudConfigured() || writes.length === 0) return false;
+
+  try {
+    const projectId = process.env.FIREBASE_PROJECT_ID!;
+    const bearer = await getServiceAccountToken();
+
+    if (!bearer) {
+      const results = await Promise.all(
+        writes.map((w) => firestoreUpsertDocument(w.collection, w.docId, w.data))
+      );
+      return results.every(Boolean);
+    }
+
+    const commitWrites = writes.map((w) => {
+      const safeDocId = encodeURIComponent(w.docId);
+      const docName = `projects/${projectId}/databases/(default)/documents/${w.collection}/${safeDocId}`;
+      const mapped = toFirestoreValue(w.data);
+      const writeOp: Record<string, unknown> = {
+        update: {
+          name: docName,
+          fields: mapped.mapValue?.fields ?? {},
+        },
+      };
+      if (w.serverTimestampFields && w.serverTimestampFields.length > 0) {
+        writeOp.updateTransforms = w.serverTimestampFields.map((fieldPath) => ({
+          fieldPath,
+          setToServerValue: "REQUEST_TIME",
+        }));
+      }
+      return writeOp;
+    });
+
+    const res = await fetch(
+      `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:commit`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${bearer}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ writes: commitWrites }),
+      }
+    );
+    return res.ok;
+  } catch {
+    return false;
   }
 }

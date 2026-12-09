@@ -137,6 +137,8 @@ export default function PrintableGstInvoicePage() {
             <p className="mt-1.5 text-sm font-semibold">
               {order.paymentMethod === "COD"
                 ? "Cash on Delivery"
+                : order.paymentMethod === "PAYPAL"
+                ? "PayPal Online"
                 : "Prepaid Online"}
             </p>
             <p className="mt-0.5 text-[#6E635C]">

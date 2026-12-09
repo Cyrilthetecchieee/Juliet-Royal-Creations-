@@ -44,9 +44,13 @@ export const TRACKING_MILESTONE_LABELS: Record<TrackingMilestoneStep, string> = 
   5: "Delivered",
 };
 
-export type PaymentMethod = "PREPAID" | "COD";
+export type PaymentMethod = "PREPAID" | "COD" | "PAYPAL";
 
-export type PaymentGatewayProvider = "RAZORPAY" | "CASHFREE" | "STUDIO_SANDBOX";
+export type PaymentGatewayProvider =
+  | "RAZORPAY"
+  | "CASHFREE"
+  | "PAYPAL"
+  | "STUDIO_SANDBOX";
 
 export type CarrierCode =
   | "DELHIVERY"
@@ -153,6 +157,22 @@ export interface OrderDocument {
   ndrResolution?: NdrResolutionInstruction | null;
   exchangeRequests?: SizeExchangeRequest[];
   cancellationReason?: string | null;
+  paidAt?: string | null;
+  paypalCurrency?: string | null;
+  paypalAmount?: string | null;
+  payer?: {
+    payerId?: string;
+    email?: string;
+    name?: string;
+    countryCode?: string;
+  } | null;
+  refund?: {
+    refundId: string;
+    amount: string;
+    currency: string;
+    status: string;
+    refundedAt: string;
+  } | null;
   createdAt: string;
   updatedAt: string;
 }

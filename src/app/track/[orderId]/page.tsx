@@ -26,6 +26,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CatalogImage from "@/components/CatalogImage";
 import PaymentGatewayModal from "@/components/commerce/PaymentGatewayModal";
+import PayPalCheckoutButton from "@/components/checkout/PayPalCheckoutButton";
 import { ALL_SIZES, SizeOption, formatINR } from "@/data/products";
 import {
   formatIstDateTime,
@@ -70,7 +71,8 @@ function BuyerLiveOrderTrackingContent() {
   const params = useParams<{ orderId: string }>();
   const searchParams = useSearchParams();
   const orderIdParam = params?.orderId ?? "";
-  const justPlaced = searchParams?.get("placed") === "1";
+  const placedParam = searchParams?.get("placed");
+  const justPlaced = placedParam === "1" || placedParam === "true";
 
   const [order, setOrder] = useState<OrderDocument | null>(null);
   const [shipment, setShipment] = useState<ShipmentDocument | null>(null);
@@ -322,8 +324,9 @@ function BuyerLiveOrderTrackingContent() {
             </div>
           )}
 
-          {/* One-Click Retry Payment Banner (if FAILED or PENDING Prepaid) */}
-          {order.paymentMethod === "PREPAID" &&
+          {/* One-Click Retry Payment Banner (if FAILED or PENDING Prepaid / PayPal) */}
+          {(order.paymentMethod === "PREPAID" ||
+            order.paymentMethod === "PAYPAL") &&
             (order.paymentStatus === "FAILED" ||
               order.paymentStatus === "PENDING") &&
             order.fulfillmentStatus !== "CANCELLED" && (
@@ -341,15 +344,42 @@ function BuyerLiveOrderTrackingContent() {
                       with 1 click — no need to re-enter your address.
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    disabled={actionBusy}
-                    onClick={handleRetryPayment}
-                    className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#8C4A3B] px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-[#F8F7F2] hover:bg-[#1C1816]"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    Retry Payment ({formatINR(order.pricing.grandTotal)})
-                  </button>
+                  {order.paymentMethod === "PAYPAL" ? (
+                    <div className="w-full sm:w-80 shrink-0 rounded-2xl border border-[#E6DFD5] bg-white p-3">
+                      <PayPalCheckoutButton
+                        orderId={order.orderId}
+                        customer={{
+                          name: order.customer.name,
+                          phone: order.customer.phone,
+                          email: order.customer.email,
+                        }}
+                        shippingAddress={order.customer.shippingAddress}
+                        items={order.items.map((item) => ({
+                          productId: item.productId,
+                          size: item.size,
+                          qty: item.qty,
+                        }))}
+                        couponCode={order.pricing.couponCode}
+                        grandTotalInr={order.pricing.grandTotal}
+                        onSuccess={() => {
+                          setActionMessage(
+                            "PayPal payment captured! Your order is now queued for Madurai studio packing."
+                          );
+                          void loadOrderData();
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={actionBusy}
+                      onClick={handleRetryPayment}
+                      className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#8C4A3B] px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-[#F8F7F2] hover:bg-[#1C1816]"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Retry Payment ({formatINR(order.pricing.grandTotal)})
+                    </button>
+                  )}
                 </div>
               </div>
             )}
